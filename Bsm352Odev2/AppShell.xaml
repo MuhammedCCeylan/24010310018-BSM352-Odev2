@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="Bsm352Odev2.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:Bsm352Odev2.Views"
+    Title="BSM352 Ödev 2"
+    FlyoutBehavior="Flyout"
+    FlyoutBackgroundColor="{AppThemeBinding Light={StaticResource CardBgLight}, Dark={StaticResource CardBgDark}}">
+
+    <Shell.FlyoutBackground>
+        <SolidColorBrush Color="{AppThemeBinding Light={StaticResource CardBgLight}, Dark={StaticResource CardBgDark}}" />
+    </Shell.FlyoutBackground>
+
+    <!-- Açılır Menü (Flyout) Üst Bilgi Kartı -->
+    <Shell.FlyoutHeader>
+        <Grid BackgroundColor="{AppThemeBinding Light={StaticResource ShellNavBgLight}, Dark={StaticResource ShellNavBgDark}}"
+              Padding="20,24,20,20"
+              ColumnDefinitions="Auto,*"
+              ColumnSpacing="14">
+            <Border WidthRequest="52"
+                    HeightRequest="52"
+                    Stroke="{StaticResource White}"
+                    StrokeThickness="2"
+                    StrokeShape="RoundRectangle 26"
+                    VerticalOptions="Center">
+                <Image Source="profil_resmi.png"
+                       Aspect="AspectFill" />
+            </Border>
+            <VerticalStackLayout Grid.Column="1"
+                                 VerticalOptions="Center"
+                                 Spacing="2">
+                <Label Text="Muhammed Can Ceylan"
+                       FontFamily="OpenSansSemibold"
+                       FontSize="15"
+                       TextColor="{StaticResource White}" />
+                <Label Text="24010310018"
+                       FontSize="12"
+                       FontFamily="OpenSansSemibold"
+                       TextColor="#93C5FD" />
+                <Label Text="BSM352 - Görsel Programlama"
+                       FontSize="11"
+                       TextColor="#BFDBFE" />
+            </VerticalStackLayout>
+        </Grid>
+    </Shell.FlyoutHeader>
+
+    <!-- Sayfa 1: Ana Sayfa -->
+    <FlyoutItem Title="Ana Sayfa">
+        <ShellContent
+            Title="Ana Sayfa"
+            ContentTemplate="{DataTemplate views:AnaSayfaPage}"
+            Route="AnaSayfa" />
+    </FlyoutItem>
+
+    <!-- Sayfa 2: Kredi Hesaplama -->
+    <FlyoutItem Title="Kredi Hesaplama">
+        <ShellContent
+            Title="Kredi Hesaplama"
+            ContentTemplate="{DataTemplate views:KrediHesaplamaPage}"
+            Route="KrediHesaplama" />
+    </FlyoutItem>
+
+    <!-- Sayfa 3: Vücut Kitle İndeksi -->
+    <FlyoutItem Title="Vücut Kitle İndeksi (VKİ)">
+        <ShellContent
+            Title="Vücut Kitle İndeksi"
+            ContentTemplate="{DataTemplate views:VkiHesaplamaPage}"
+            Route="VkiHesaplama" />
+    </FlyoutItem>
+
+    <!-- Sayfa 4: Renk Seçici -->
+    <FlyoutItem Title="Renk Seçici">
+        <ShellContent
+            Title="Renk Seçici"
+            ContentTemplate="{DataTemplate views:RenkSeciciPage}"
+            Route="RenkSecici" />
+    </FlyoutItem>
+
+    <!-- Açılır Menü Alt Bilgisi ve Tema Geçişi -->
+    <Shell.FlyoutFooter>
+        <Border Margin="12,8,12,14"
+                Padding="14,10"
+                StrokeShape="RoundRectangle 12"
+                Stroke="{AppThemeBinding Light={StaticResource BorderLight}, Dark={StaticResource BorderDark}}"
+                BackgroundColor="{AppThemeBinding Light={StaticResource CardAltBgLight}, Dark={StaticResource PageBgDark}}">
+            <Grid ColumnDefinitions="*,Auto">
+                <Label Text="Karanlık Tema"
+                       FontFamily="OpenSansSemibold"
+                       FontSize="13"
+                       VerticalOptions="Center" />
+                <Switch x:Name="KaranlikTemaSwitch"
+                        Grid.Column="1"
+                        Toggled="KaranlikTemaSwitch_Toggled" />
+            </Grid>
+        </Border>
+    </Shell.FlyoutFooter>
+
+</Shell>

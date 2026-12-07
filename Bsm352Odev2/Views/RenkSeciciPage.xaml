@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Bsm352Odev2.Views.RenkSeciciPage"
+             Title="Renk Seçici">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="18,16,18,24"
+                             Spacing="14"
+                             MaximumWidthRequest="580"
+                             HorizontalOptions="Fill">
+
+            <!-- Dinamik Arka Plan Üzerindeki Kısa Açıklama -->
+            <Label x:Name="SayfaAltBaslikLabel"
+                   Text="RGB değerlerini ayarlayarak sayfa arka planını ve #RRGGBB kodunu dinamik olarak oluşturun."
+                   FontFamily="OpenSansSemibold"
+                   FontSize="14"
+                   TextColor="{StaticResource White}" />
+
+            <!-- Ana Kontrol Kartı -->
+            <Border Style="{StaticResource KartBorderStyle}">
+                <VerticalStackLayout Spacing="16">
+
+                    <!-- Seçilen Renk Özeti ve HEX Kod Alanı -->
+                    <Border Padding="14"
+                            Stroke="{AppThemeBinding Light={StaticResource BorderLight}, Dark={StaticResource BorderDark}}"
+                            StrokeThickness="1"
+                            StrokeShape="RoundRectangle 14"
+                            BackgroundColor="{AppThemeBinding Light={StaticResource CardAltBgLight}, Dark={StaticResource PageBgDark}}">
+                        <Grid ColumnDefinitions="Auto,*,Auto"
+                              ColumnSpacing="14">
+
+                            <Border x:Name="RenkOrnekKutusu"
+                                    WidthRequest="56"
+                                    HeightRequest="56"
+                                    Stroke="{AppThemeBinding Light={StaticResource BorderLight}, Dark={StaticResource BorderDark}}"
+                                    StrokeThickness="1"
+                                    StrokeShape="RoundRectangle 12"
+                                    BackgroundColor="#2563EB"
+                                    VerticalOptions="Center" />
+
+                            <VerticalStackLayout Grid.Column="1"
+                                                 VerticalOptions="Center"
+                                                 Spacing="2">
+                                <Label x:Name="RenkKoduLabel"
+                                       Text="#2563EB"
+                                       FontFamily="OpenSansSemibold"
+                                       FontSize="26" />
+                                <Label x:Name="RgbDegerLabel"
+                                       Text="RGB(37, 99, 235)"
+                                       Style="{StaticResource YardimciMetinLabel}"
+                                       FontFamily="OpenSansSemibold" />
+                            </VerticalStackLayout>
+
+                            <Border x:Name="ParlaklikBadgeBorder"
+                                    Grid.Column="2"
+                                    Padding="10,6"
+                                    StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 10"
+                                    BackgroundColor="{AppThemeBinding Light={StaticResource AccentBadgeBgLight}, Dark={StaticResource AccentBadgeBgDark}}"
+                                    VerticalOptions="Center">
+                                <Label x:Name="ParlaklikBilgiLabel"
+                                       Text="Koyu Ton"
+                                       FontFamily="OpenSansSemibold"
+                                       FontSize="12"
+                                       TextColor="{AppThemeBinding Light={StaticResource AccentBadgeTextLight}, Dark={StaticResource AccentBadgeTextDark}}" />
+                            </Border>
+                        </Grid>
+                    </Border>
+
+                    <!-- Kırmızı (Red) Slider + Değer Etiketi -->
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Kırmızı (Red)"
+                               Style="{StaticResource AlanEtiketLabel}" />
+                        <Grid ColumnDefinitions="*,Auto"
+                              ColumnSpacing="12">
+                            <Slider x:Name="KirmiziSlider"
+                                    Minimum="0"
+                                    Maximum="255"
+                                    Value="37"
+                                    MinimumTrackColor="#EF4444"
+                                    ThumbColor="#EF4444"
+                                    VerticalOptions="Center"
+                                    ValueChanged="RenkSlider_ValueChanged" />
+                            <Border Grid.Column="1"
+                                    Padding="10,5"
+                                    MinimumWidthRequest="54"
+                                    StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 10"
+                                    BackgroundColor="{AppThemeBinding Light=#FEE2E2, Dark=#451A1A}"
+                                    VerticalOptions="Center">
+                                <Label x:Name="KirmiziDegerLabel"
+                                       Text="37"
+                                       FontFamily="OpenSansSemibold"
+                                       FontSize="14"
+                                       TextColor="{AppThemeBinding Light=#991B1B, Dark=#FCA5A5}"
+                                       HorizontalTextAlignment="Center" />
+                            </Border>
+                        </Grid>
+                    </VerticalStackLayout>
+
+                    <!-- Yeşil (Green) Slider + Değer Etiketi -->
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Yeşil (Green)"
+                               Style="{StaticResource AlanEtiketLabel}" />
+                        <Grid ColumnDefinitions="*,Auto"
+                              ColumnSpacing="12">
+                            <Slider x:Name="YesilSlider"
+                                    Minimum="0"
+                                    Maximum="255"
+                                    Value="99"
+                                    MinimumTrackColor="#22C55E"
+                                    ThumbColor="#22C55E"
+                                    VerticalOptions="Center"
+                                    ValueChanged="RenkSlider_ValueChanged" />
+                            <Border Grid.Column="1"
+                                    Padding="10,5"
+                                    MinimumWidthRequest="54"
+                                    StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 10"
+                                    BackgroundColor="{AppThemeBinding Light=#DCFCE7, Dark=#143321}"
+                                    VerticalOptions="Center">
+                                <Label x:Name="YesilDegerLabel"
+                                       Text="99"
+                                       FontFamily="OpenSansSemibold"
+                                       FontSize="14"
+                                       TextColor="{AppThemeBinding Light=#166534, Dark=#86EFAC}"
+                                       HorizontalTextAlignment="Center" />
+                            </Border>
+                        </Grid>
+                    </VerticalStackLayout>
+
+                    <!-- Mavi (Blue) Slider + Değer Etiketi -->
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Mavi (Blue)"
+                               Style="{StaticResource AlanEtiketLabel}" />
+                        <Grid ColumnDefinitions="*,Auto"
+                              ColumnSpacing="12">
+                            <Slider x:Name="MaviSlider"
+                                    Minimum="0"
+                                    Maximum="255"
+                                    Value="235"
+                                    MinimumTrackColor="#3B82F6"
+                                    ThumbColor="#3B82F6"
+                                    VerticalOptions="Center"
+                                    ValueChanged="RenkSlider_ValueChanged" />
+                            <Border Grid.Column="1"
+                                    Padding="10,5"
+                                    MinimumWidthRequest="54"
+                                    StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 10"
+                                    BackgroundColor="{AppThemeBinding Light=#DBEAFE, Dark=#172554}"
+                                    VerticalOptions="Center">
+                                <Label x:Name="MaviDegerLabel"
+                                       Text="235"
+                                       FontFamily="OpenSansSemibold"
+                                       FontSize="14"
+                                       TextColor="{AppThemeBinding Light=#1E40AF, Dark=#93C5FD}"
+                                       HorizontalTextAlignment="Center" />
+                            </Border>
+                        </Grid>
+                    </VerticalStackLayout>
+
+                    <!-- Kopyala ve Rastgele Renk Butonları -->
+                    <Grid ColumnDefinitions="*,*"
+                          ColumnSpacing="12"
+                          Margin="0,4,0,0">
+                        <Button x:Name="KopyalaButton"
+                                Text="Kopyala"
+                                Clicked="KopyalaButton_Clicked" />
+                        <Button x:Name="RastgeleRenkButton"
+                                Grid.Column="1"
+                                Text="Rastgele Renk"
+                                Style="{StaticResource IkincilButonStyle}"
+                                Clicked="RastgeleRenkButton_Clicked" />
+                    </Grid>
+
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Bsm352Odev2.Views.AnaSayfaPage"
+             Title="Ana Sayfa">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24,28,24,32"
+                             Spacing="20"
+                             MaximumWidthRequest="520"
+                             HorizontalOptions="Center"
+                             VerticalOptions="Center">
+
+            <!-- Öğrenci Profil Kartı -->
+            <Border Style="{StaticResource KartBorderStyle}"
+                    Padding="24,28">
+                <VerticalStackLayout Spacing="16"
+                                     HorizontalOptions="Center">
+
+                    <!-- Öğrenci Profil Fotoğrafı (Image Kontrolü) -->
+                    <Border WidthRequest="130"
+                            HeightRequest="130"
+                            Stroke="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}"
+                            StrokeThickness="3"
+                            StrokeShape="RoundRectangle 65"
+                            HorizontalOptions="Center"
+                            BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray900}}">
+                        <Image x:Name="ProfilImage"
+                               Source="profil_resmi.png"
+                               Aspect="AspectFill" />
+                    </Border>
+
+                    <!-- Öğrenci Bilgileri (Label Kontrolleri) -->
+                    <VerticalStackLayout Spacing="6"
+                                         HorizontalOptions="Center">
+                        <Label x:Name="AdSoyadLabel"
+                               Text="Muhammed Can Ceylan"
+                               FontFamily="OpenSansSemibold"
+                               FontSize="22"
+                               HorizontalTextAlignment="Center" />
+
+                        <Label Text="Öğrenci No: 24010310018"
+                               FontFamily="OpenSansSemibold"
+                               FontSize="14"
+                               TextColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}"
+                               HorizontalTextAlignment="Center" />
+
+                        <Label Text="Bartın Üniversitesi • Bilgisayar Mühendisliği"
+                               Style="{StaticResource SayfaAltBaslikLabel}"
+                               FontSize="14"
+                               HorizontalTextAlignment="Center" />
+
+                        <Label Text="BSM352 - Görsel Programlama (Ödev 2)"
+                               FontFamily="OpenSansSemibold"
+                               FontSize="13"
+                               TextColor="{AppThemeBinding Light={StaticResource TextMutedLight}, Dark={StaticResource TextMutedDark}}"
+                               HorizontalTextAlignment="Center"
+                               Margin="0,4,0,0" />
+                    </VerticalStackLayout>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Sayfa Yönlendirme Kartı -->
+            <Border Style="{StaticResource KartBorderStyle}"
+                    Padding="20,22">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="Sayfalar Arası Geçiş"
+                           Style="{StaticResource BolumBaslikLabel}"
+                           HorizontalTextAlignment="Center" />
+
+                    <Label Text="Uygulama sayfalarına aşağıdaki butonlardan veya sol üstteki menüden ulaşabilirsiniz:"
+                           Style="{StaticResource YardimciMetinLabel}"
+                           HorizontalTextAlignment="Center" />
+
+                    <Button Text="Kredi Hesaplama"
+                            Clicked="KrediModul_Clicked"
+                            Margin="0,4,0,0" />
+
+                    <Button Text="Vücut Kitle İndeksi (VKİ)"
+                            Clicked="VkiModul_Clicked" />
+
+                    <Button Text="Renk Seçici"
+                            Clicked="RenkModul_Clicked" />
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

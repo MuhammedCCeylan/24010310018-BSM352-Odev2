@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Bsm352Odev2.Views.VkiHesaplamaPage"
+             Title="Vücut Kitle İndeksi">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="18,16,18,24"
+                             Spacing="14"
+                             MaximumWidthRequest="1040"
+                             HorizontalOptions="Fill">
+
+            <!-- Kısa Açıklama -->
+            <Label Text="Kilo ve boy sürgülerini değiştirdikçe VKİ (Kilo / Boy²) anlık olarak hesaplanır."
+                   Style="{StaticResource SayfaAltBaslikLabel}" />
+
+            <!-- Doğrulama / Hata Mesajı Alanı -->
+            <Border x:Name="HataBorder"
+                    Style="{StaticResource HataBannerStyle}"
+                    IsVisible="False">
+                <Label x:Name="HataLabel"
+                       FontFamily="OpenSansSemibold"
+                       FontSize="13"
+                       TextColor="{AppThemeBinding Light={StaticResource ErrorTextLight}, Dark={StaticResource ErrorTextDark}}" />
+            </Border>
+
+            <!-- Geniş ekranlarda 2 sütunlu, mobilde tek sütunlu yerleşim -->
+            <Grid x:Name="IcerikGrid"
+                  RowSpacing="16"
+                  ColumnSpacing="16">
+
+                <!-- Sol / Üst Sütun: Dinamik Sonuç + Slider Kontrolleri -->
+                <VerticalStackLayout x:Name="SolSutunStack"
+                                     Spacing="14"
+                                     VerticalOptions="Start">
+
+                    <!-- Dinamik Sonuç Kartı -->
+                    <Border Style="{StaticResource KartBorderStyle}">
+                        <VerticalStackLayout Spacing="10">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <VerticalStackLayout Spacing="2">
+                                    <Label Text="Hesaplanan VKİ"
+                                           Style="{StaticResource AlanEtiketLabel}" />
+                                    <Label x:Name="VkiDegerLabel"
+                                           Text="24,22"
+                                           FontFamily="OpenSansSemibold"
+                                           FontSize="34"
+                                           TextColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" />
+                                </VerticalStackLayout>
+
+                                <Border x:Name="VkiKategoriBorder"
+                                        Grid.Column="1"
+                                        Padding="14,8"
+                                        StrokeThickness="0"
+                                        StrokeShape="RoundRectangle 14"
+                                        BackgroundColor="#15803D"
+                                        VerticalOptions="Center">
+                                    <Label x:Name="VkiKategoriLabel"
+                                           Text="Normal Kilolu"
+                                           FontFamily="OpenSansSemibold"
+                                           FontSize="13"
+                                           TextColor="{StaticResource White}"
+                                           HorizontalTextAlignment="Center" />
+                                </Border>
+                            </Grid>
+
+                            <ProgressBar x:Name="VkiOlcekBar"
+                                         Progress="0.37"
+                                         ProgressColor="#15803D" />
+
+                            <Label x:Name="VkiAciklamaLabel"
+                                   Text="VKİ 18,50 - 24,99 sağlıklı aralıktadır."
+                                   Style="{StaticResource YardimciMetinLabel}" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- Kilo ve Boy Slider Kartı -->
+                    <Border Style="{StaticResource KartBorderStyle}">
+                        <VerticalStackLayout Spacing="14">
+
+                            <!-- Kilo (kg) Slider + Etiket -->
+                            <VerticalStackLayout Spacing="5">
+                                <Label Text="Kilo (kg)"
+                                       Style="{StaticResource AlanEtiketLabel}" />
+                                <Grid ColumnDefinitions="Auto,*,Auto,Auto"
+                                      ColumnSpacing="8">
+                                    <Button Text="-"
+                                            Style="{StaticResource KucukAdimButonStyle}"
+                                            Clicked="KiloAzalt_Clicked" />
+                                    <Slider x:Name="KiloSlider"
+                                            Grid.Column="1"
+                                            Minimum="30"
+                                            Maximum="220"
+                                            Value="70"
+                                            VerticalOptions="Center"
+                                            ValueChanged="DegerSlider_ValueChanged" />
+                                    <Button Grid.Column="2"
+                                            Text="+"
+                                            Style="{StaticResource KucukAdimButonStyle}"
+                                            Clicked="KiloArtir_Clicked" />
+                                    <Border Grid.Column="3"
+                                            Padding="10,6"
+                                            MinimumWidthRequest="84"
+                                            StrokeThickness="0"
+                                            StrokeShape="RoundRectangle 10"
+                                            BackgroundColor="{AppThemeBinding Light={StaticResource AccentBadgeBgLight}, Dark={StaticResource AccentBadgeBgDark}}"
+                                            VerticalOptions="Center">
+                                        <Label x:Name="KiloDegerLabel"
+                                               Text="70,0 kg"
+                                               FontFamily="OpenSansSemibold"
+                                               FontSize="13"
+                                               HorizontalTextAlignment="Center"
+                                               TextColor="{AppThemeBinding Light={StaticResource AccentBadgeTextLight}, Dark={StaticResource AccentBadgeTextDark}}" />
+                                    </Border>
+                                </Grid>
+                                <Grid ColumnDefinitions="*,*">
+                                    <Label Text="30 kg" Style="{StaticResource YardimciMetinLabel}" />
+                                    <Label Grid.Column="1" Text="220 kg" Style="{StaticResource YardimciMetinLabel}" HorizontalTextAlignment="End" />
+                                </Grid>
+                            </VerticalStackLayout>
+
+                            <!-- Boy (cm) Slider + Etiket -->
+                            <VerticalStackLayout Spacing="5">
+                                <Label Text="Boy (cm)"
+                                       Style="{StaticResource AlanEtiketLabel}" />
+                                <Grid ColumnDefinitions="Auto,*,Auto,Auto"
+                                      ColumnSpacing="8">
+                                    <Button Text="-"
+                                            Style="{StaticResource KucukAdimButonStyle}"
+                                            Clicked="BoyAzalt_Clicked" />
+                                    <Slider x:Name="BoySlider"
+                                            Grid.Column="1"
+                                            Minimum="100"
+                                            Maximum="230"
+                                            Value="170"
+                                            VerticalOptions="Center"
+                                            ValueChanged="DegerSlider_ValueChanged" />
+                                    <Button Grid.Column="2"
+                                            Text="+"
+                                            Style="{StaticResource KucukAdimButonStyle}"
+                                            Clicked="BoyArtir_Clicked" />
+                                    <Border Grid.Column="3"
+                                            Padding="10,6"
+                                            MinimumWidthRequest="84"
+                                            StrokeThickness="0"
+                                            StrokeShape="RoundRectangle 10"
+                                            BackgroundColor="{AppThemeBinding Light={StaticResource TealBadgeBgLight}, Dark={StaticResource TealBadgeBgDark}}"
+                                            VerticalOptions="Center">
+                                        <Label x:Name="BoyDegerLabel"
+                                               Text="170,0 cm"
+                                               FontFamily="OpenSansSemibold"
+                                               FontSize="13"
+                                               HorizontalTextAlignment="Center"
+                                               TextColor="{AppThemeBinding Light={StaticResource TealBadgeTextLight}, Dark={StaticResource TealBadgeTextDark}}" />
+                                    </Border>
+                                </Grid>
+                                <Grid ColumnDefinitions="*,*">
+                                    <Label Text="100 cm" Style="{StaticResource YardimciMetinLabel}" />
+                                    <Label Grid.Column="1" Text="230 cm" Style="{StaticResource YardimciMetinLabel}" HorizontalTextAlignment="End" />
+                                </Grid>
+                            </VerticalStackLayout>
+
+                            <Button Text="Varsayılana Sıfırla (70 kg / 170 cm)"
+                                    Style="{StaticResource IkincilButonStyle}"
+                                    Clicked="SifirlaButton_Clicked" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                </VerticalStackLayout>
+
+                <!-- Sağ / Alt Sütun: VKİ Sınıflandırma Referans Tablosu -->
+                <Border x:Name="ReferansKartiBorder"
+                        Style="{StaticResource KartBorderStyle}"
+                        VerticalOptions="Start">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="VKİ Değer Aralıkları"
+                               Style="{StaticResource BolumBaslikLabel}" />
+                        <Label Text="Aktif kategoriniz aşağıda otomatik vurgulanır."
+                               Style="{StaticResource YardimciMetinLabel}" />
+
+                        <VerticalStackLayout x:Name="ReferansListeStack"
+                                             Spacing="6"
+                                             Margin="0,4,0,0">
+
+                            <Border x:Name="AralikSatir0" Padding="10,7" StrokeThickness="0" StrokeShape="RoundRectangle 10">
+                                <Grid ColumnDefinitions="110,*">
+                                    <Label Text="&lt; 16,00" FontFamily="OpenSansSemibold" FontSize="13" TextColor="#1D4ED8" />
+                                    <Label Grid.Column="1" Text="İleri Düzeyde Zayıf" FontSize="13" />
+                                </Grid>
+                            </Border>
+
+                            <Border x:Name="AralikSatir1" Padding="10,7" StrokeThickness="0" StrokeShape="RoundRectangle 10">
+                                <Grid ColumnDefinitions="110,*">
+                                    <Label Text="16,00 - 16,99" FontFamily="OpenSansSemibold" FontSize="13" TextColor="#0369A1" />
+                                    <Label Grid.Column="1" Text="Orta Düzeyde Zayıf" FontSize="13" />
+                                </Grid>
+                            </Border>
+
+                            <Border x:Name="AralikSatir2" Padding="10,7" StrokeThickness="0" StrokeShape="RoundRectangle 10">
+                                <Grid ColumnDefinitions="110,*">
+                                    <Label Text="17,00 - 18,49" FontFamily="OpenSansSemibold" FontSize="13" TextColor="#0F766E" />
+                                    <Label Grid.Column="1" Text="Hafif Düzeyde Zayıf" FontSize="13" />
+                                </Grid>
+                            </Border>
+
+                            <Border x:Name="AralikSatir3" Padding="10,7" StrokeThickness="0" StrokeShape="RoundRectangle 10">
+                                <Grid ColumnDefinitions="110,*">
+                                    <Label Text="18,50 - 24,99" FontFamily="OpenSansSemibold" FontSize="13" TextColor="#15803D" />
+                                    <Label Grid.Column="1" Text="Normal Kilolu" FontSize="13" />
+                                </Grid>
+                            </Border>
+
+                            <Border x:Name="AralikSatir4" Padding="10,7" StrokeThickness="0" StrokeShape="RoundRectangle 10">
+                                <Grid ColumnDefinitions="110,*">
+                                    <Label Text="25,00 - 29,99" FontFamily="OpenSansSemibold" FontSize="13" TextColor="#B45309" />
+                                    <Label Grid.Column="1" Text="Hafif Şişman / Fazla Kilolu" FontSize="13" />
+                                </Grid>
+                            </Border>
+
+                            <Border x:Name="AralikSatir5" Padding="10,7" StrokeThickness="0" StrokeShape="RoundRectangle 10">
+                                <Grid ColumnDefinitions="110,*">
+                                    <Label Text="30,00 - 34,99" FontFamily="OpenSansSemibold" FontSize="13" TextColor="#C2410C" />
+                                    <Label Grid.Column="1" Text="1. Derecede Obez" FontSize="13" />
+                                </Grid>
+                            </Border>
+
+                            <Border x:Name="AralikSatir6" Padding="10,7" StrokeThickness="0" StrokeShape="RoundRectangle 10">
+                                <Grid ColumnDefinitions="110,*">
+                                    <Label Text="35,00 - 39,99" FontFamily="OpenSansSemibold" FontSize="13" TextColor="#DC2626" />
+                                    <Label Grid.Column="1" Text="2. Derecede Obez" FontSize="13" />
+                                </Grid>
+                            </Border>
+
+                            <Border x:Name="AralikSatir7" Padding="10,7" StrokeThickness="0" StrokeShape="RoundRectangle 10">
+                                <Grid ColumnDefinitions="110,*">
+                                    <Label Text="≥ 40,00" FontFamily="OpenSansSemibold" FontSize="13" TextColor="#991B1B" />
+                                    <Label Grid.Column="1" Text="3. Derecede Obez / Morbid Obez" FontSize="13" />
+                                </Grid>
+                            </Border>
+
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+                </Border>
+
+            </Grid>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

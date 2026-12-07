@@ -1,0 +1,233 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Bsm352Odev2.Views.KrediHesaplamaPage"
+             Title="Kredi Hesaplama">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="18,16,18,24"
+                             Spacing="14"
+                             MaximumWidthRequest="1040"
+                             HorizontalOptions="Fill">
+
+            <!-- Kısa Açıklama -->
+            <Label Text="Kredi türü, tutar, aylık faiz oranı ve vade seçerek taksit tutarınızı hesaplayın."
+                   Style="{StaticResource SayfaAltBaslikLabel}" />
+
+            <!-- Doğrulama / Hata Mesajı Alanı -->
+            <Border x:Name="HataBorder"
+                    Style="{StaticResource HataBannerStyle}"
+                    IsVisible="False">
+                <Label x:Name="HataLabel"
+                       FontFamily="OpenSansSemibold"
+                       FontSize="13"
+                       TextColor="{AppThemeBinding Light={StaticResource ErrorTextLight}, Dark={StaticResource ErrorTextDark}}" />
+            </Border>
+
+            <!-- Geniş ekranlarda 2 sütunlu, mobilde tek sütunlu yerleşim -->
+            <Grid x:Name="IcerikGrid"
+                  RowSpacing="16"
+                  ColumnSpacing="16">
+
+                <!-- Sol / Üst: Girdi Kartı -->
+                <Border x:Name="GirdiKartiBorder"
+                        Style="{StaticResource KartBorderStyle}"
+                        VerticalOptions="Start">
+                    <VerticalStackLayout Spacing="14">
+
+                        <Label Text="Kredi Bilgileri"
+                               Style="{StaticResource BolumBaslikLabel}" />
+
+                        <!-- Kredi Türü (Picker) -->
+                        <VerticalStackLayout Spacing="5">
+                            <Label Text="Kredi Türü"
+                                   Style="{StaticResource AlanEtiketLabel}" />
+                            <Border Style="{StaticResource GirdiKutuBorderStyle}">
+                                <Picker x:Name="KrediTuruPicker"
+                                        Title="Kredi türü seçiniz..."
+                                        SelectedIndexChanged="KrediTuruPicker_SelectedIndexChanged" />
+                            </Border>
+                            <Label x:Name="VergiBilgiLabel"
+                                   Text="KKDF ve BSMV oranları seçilen kredi türüne göre uygulanır."
+                                   Style="{StaticResource YardimciMetinLabel}" />
+                        </VerticalStackLayout>
+
+                        <!-- Kredi Tutarı (Entry) -->
+                        <VerticalStackLayout Spacing="5">
+                            <Label Text="Kredi Tutarı (TL)"
+                                   Style="{StaticResource AlanEtiketLabel}" />
+                            <Border Style="{StaticResource GirdiKutuBorderStyle}">
+                                <Entry x:Name="KrediTutariEntry"
+                                       Keyboard="Numeric"
+                                       Placeholder="Örn: 10000"
+                                       TextChanged="Girdi_TextChanged" />
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <!-- Faiz Oranı (Entry) -->
+                        <VerticalStackLayout Spacing="5">
+                            <Label Text="Faiz Oranı (%)"
+                                   Style="{StaticResource AlanEtiketLabel}" />
+                            <Border Style="{StaticResource GirdiKutuBorderStyle}">
+                                <Entry x:Name="FaizOraniEntry"
+                                       Keyboard="Numeric"
+                                       Placeholder="Örn: 1.39"
+                                       TextChanged="Girdi_TextChanged" />
+                            </Border>
+                            <Label Text="Aylık kredi faiz oranını yüzde olarak giriniz (örn. 1.39)."
+                                   Style="{StaticResource YardimciMetinLabel}" />
+                        </VerticalStackLayout>
+
+                        <!-- Vade (Slider + Label) -->
+                        <VerticalStackLayout Spacing="5">
+                            <Label Text="Vade (Ay)"
+                                   Style="{StaticResource AlanEtiketLabel}" />
+
+                            <Grid ColumnDefinitions="Auto,*,Auto,Auto"
+                                  ColumnSpacing="8">
+                                <Button Text="-"
+                                        Style="{StaticResource KucukAdimButonStyle}"
+                                        Clicked="VadeAzalt_Clicked" />
+                                <Slider x:Name="VadeSlider"
+                                        Grid.Column="1"
+                                        Minimum="1"
+                                        Maximum="120"
+                                        Value="12"
+                                        VerticalOptions="Center"
+                                        ValueChanged="VadeSlider_ValueChanged" />
+                                <Button Grid.Column="2"
+                                        Text="+"
+                                        Style="{StaticResource KucukAdimButonStyle}"
+                                        Clicked="VadeArtir_Clicked" />
+                                <Border Grid.Column="3"
+                                        Padding="10,6"
+                                        MinimumWidthRequest="70"
+                                        StrokeThickness="0"
+                                        StrokeShape="RoundRectangle 10"
+                                        BackgroundColor="{AppThemeBinding Light={StaticResource AccentBadgeBgLight}, Dark={StaticResource AccentBadgeBgDark}}"
+                                        VerticalOptions="Center">
+                                    <Label x:Name="VadeDegerLabel"
+                                           Text="12 Ay"
+                                           FontFamily="OpenSansSemibold"
+                                           FontSize="13"
+                                           HorizontalTextAlignment="Center"
+                                           TextColor="{AppThemeBinding Light={StaticResource AccentBadgeTextLight}, Dark={StaticResource AccentBadgeTextDark}}" />
+                                </Border>
+                            </Grid>
+
+                            <Grid ColumnDefinitions="*,*">
+                                <Label Text="1 Ay" Style="{StaticResource YardimciMetinLabel}" />
+                                <Label Grid.Column="1" Text="120 Ay" Style="{StaticResource YardimciMetinLabel}" HorizontalTextAlignment="End" />
+                            </Grid>
+                        </VerticalStackLayout>
+
+                        <!-- İşlem Butonları -->
+                        <Grid ColumnDefinitions="2*,*"
+                              ColumnSpacing="10"
+                              Margin="0,4,0,0">
+                            <Button x:Name="HesaplaButton"
+                                    Text="Hesapla"
+                                    Clicked="HesaplaButton_Clicked" />
+                            <Button Grid.Column="1"
+                                    Text="Temizle"
+                                    Style="{StaticResource IkincilButonStyle}"
+                                    Clicked="TemizleButton_Clicked" />
+                        </Grid>
+
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Sağ / Alt: Sonuç Kartı -->
+                <Border x:Name="SonucKartiBorder"
+                        Style="{StaticResource KartBorderStyle}"
+                        VerticalOptions="Start">
+                    <VerticalStackLayout Spacing="14">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label Text="Hesaplama Sonucu"
+                                   Style="{StaticResource BolumBaslikLabel}"
+                                   VerticalOptions="Center" />
+                            <Label x:Name="OzetBilgiLabel"
+                                   Grid.Column="1"
+                                   Text="Hesaplama bekleniyor"
+                                   Style="{StaticResource YardimciMetinLabel}"
+                                   VerticalOptions="Center" />
+                        </Grid>
+
+                        <!-- Aylık Taksit Vurgusu -->
+                        <Border Padding="16,14"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 14"
+                                BackgroundColor="{AppThemeBinding Light={StaticResource AccentBadgeBgLight}, Dark={StaticResource PageBgDark}}">
+                            <VerticalStackLayout Spacing="4">
+                                <Label Text="Aylık Taksit"
+                                       FontFamily="OpenSansSemibold"
+                                       FontSize="13"
+                                       TextColor="{AppThemeBinding Light={StaticResource AccentBadgeTextLight}, Dark={StaticResource TextSecondaryDark}}" />
+                                <Label x:Name="AylikTaksitLabel"
+                                       Text="— ₺"
+                                       FontFamily="OpenSansSemibold"
+                                       FontSize="30"
+                                       TextColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" />
+                            </VerticalStackLayout>
+                        </Border>
+
+                        <!-- Toplam Ödeme ve Toplam Faiz Satırları -->
+                        <Grid RowDefinitions="Auto,Auto"
+                              ColumnDefinitions="*,Auto"
+                              RowSpacing="10">
+                            <Label Text="Toplam Ödeme"
+                                   Style="{StaticResource AlanEtiketLabel}"
+                                   VerticalOptions="Center" />
+                            <Label x:Name="ToplamOdemeLabel"
+                                   Grid.Column="1"
+                                   Text="— ₺"
+                                   FontFamily="OpenSansSemibold"
+                                   FontSize="16"
+                                   HorizontalTextAlignment="End" />
+
+                            <Label Grid.Row="1"
+                                   Text="Toplam Faiz ve Vergi"
+                                   Style="{StaticResource AlanEtiketLabel}"
+                                   VerticalOptions="Center" />
+                            <Label x:Name="ToplamFaizLabel"
+                                   Grid.Row="1"
+                                   Grid.Column="1"
+                                   Text="— ₺"
+                                   FontFamily="OpenSansSemibold"
+                                   FontSize="16"
+                                   TextColor="{AppThemeBinding Light={StaticResource Secondary}, Dark={StaticResource SecondaryDark}}"
+                                   HorizontalTextAlignment="End" />
+                        </Grid>
+
+                        <!-- Vergi ve Oran Özeti Kutusu -->
+                        <Border Padding="14,12"
+                                Stroke="{AppThemeBinding Light={StaticResource BorderLight}, Dark={StaticResource BorderDark}}"
+                                StrokeThickness="1"
+                                StrokeShape="RoundRectangle 12"
+                                BackgroundColor="{AppThemeBinding Light={StaticResource CardAltBgLight}, Dark={StaticResource CardAltBgDark}}">
+                            <VerticalStackLayout Spacing="6">
+                                <Label Text="Vergi ve Oran Özeti"
+                                       FontFamily="OpenSansSemibold"
+                                       FontSize="13" />
+                                <Grid ColumnDefinitions="*,Auto"
+                                      RowDefinitions="Auto,Auto,Auto"
+                                      RowSpacing="4">
+                                    <Label Text="KKDF Oranı" Style="{StaticResource YardimciMetinLabel}" />
+                                    <Label x:Name="KkdfDetayLabel" Grid.Column="1" Text="—" Style="{StaticResource YardimciMetinLabel}" FontFamily="OpenSansSemibold" />
+
+                                    <Label Grid.Row="1" Text="BSMV Oranı" Style="{StaticResource YardimciMetinLabel}" />
+                                    <Label x:Name="BsmvDetayLabel" Grid.Row="1" Grid.Column="1" Text="—" Style="{StaticResource YardimciMetinLabel}" FontFamily="OpenSansSemibold" />
+
+                                    <Label Grid.Row="2" Text="Brüt Aylık Oran" Style="{StaticResource YardimciMetinLabel}" />
+                                    <Label x:Name="BrutOranDetayLabel" Grid.Row="2" Grid.Column="1" Text="—" Style="{StaticResource YardimciMetinLabel}" FontFamily="OpenSansSemibold" />
+                                </Grid>
+                            </VerticalStackLayout>
+                        </Border>
+                    </VerticalStackLayout>
+                </Border>
+
+            </Grid>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

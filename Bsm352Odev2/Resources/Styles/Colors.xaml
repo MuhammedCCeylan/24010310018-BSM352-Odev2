@@ -1,0 +1,90 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <!-- Ana tema ve vurgu renkleri -->
+    <Color x:Key="Primary">#1D4ED8</Color>
+    <Color x:Key="PrimaryDark">#60A5FA</Color>
+    <Color x:Key="PrimaryDarkText">#0F172A</Color>
+    <Color x:Key="Secondary">#0F766E</Color>
+    <Color x:Key="SecondaryDark">#2DD4BF</Color>
+    <Color x:Key="SecondaryDarkText">#042F2E</Color>
+    <Color x:Key="Tertiary">#7C3AED</Color>
+
+    <Color x:Key="White">#FFFFFF</Color>
+    <Color x:Key="Black">#000000</Color>
+    <Color x:Key="OffBlack">#0F172A</Color>
+    <Color x:Key="MidnightBlue">#1E3A8A</Color>
+
+    <!-- Nötr Gri Tonları -->
+    <Color x:Key="Gray100">#F1F5F9</Color>
+    <Color x:Key="Gray200">#E2E8F0</Color>
+    <Color x:Key="Gray300">#CBD5E1</Color>
+    <Color x:Key="Gray400">#94A3B8</Color>
+    <Color x:Key="Gray500">#64748B</Color>
+    <Color x:Key="Gray600">#475569</Color>
+    <Color x:Key="Gray900">#1E293B</Color>
+    <Color x:Key="Gray950">#0F172A</Color>
+
+    <!-- Açık / Koyu Tema Yüzey ve Metin Renkleri -->
+    <Color x:Key="PageBgLight">#F1F5F9</Color>
+    <Color x:Key="PageBgDark">#0B1120</Color>
+
+    <Color x:Key="CardBgLight">#FFFFFF</Color>
+    <Color x:Key="CardBgDark">#1E293B</Color>
+
+    <Color x:Key="CardAltBgLight">#F8FAFC</Color>
+    <Color x:Key="CardAltBgDark">#162032</Color>
+
+    <Color x:Key="BorderLight">#CBD5E1</Color>
+    <Color x:Key="BorderDark">#334155</Color>
+
+    <Color x:Key="TextPrimaryLight">#0F172A</Color>
+    <Color x:Key="TextPrimaryDark">#F8FAFC</Color>
+
+    <Color x:Key="TextSecondaryLight">#475569</Color>
+    <Color x:Key="TextSecondaryDark">#CBD5E1</Color>
+
+    <Color x:Key="TextMutedLight">#64748B</Color>
+    <Color x:Key="TextMutedDark">#94A3B8</Color>
+
+    <Color x:Key="AccentBadgeBgLight">#DBEAFE</Color>
+    <Color x:Key="AccentBadgeBgDark">#1E3A8A</Color>
+
+    <Color x:Key="AccentBadgeTextLight">#1E40AF</Color>
+    <Color x:Key="AccentBadgeTextDark">#DBEAFE</Color>
+
+    <Color x:Key="TealBadgeBgLight">#CCFBF1</Color>
+    <Color x:Key="TealBadgeBgDark">#134E4A</Color>
+
+    <Color x:Key="TealBadgeTextLight">#0F766E</Color>
+    <Color x:Key="TealBadgeTextDark">#99F6E4</Color>
+
+    <Color x:Key="ErrorBgLight">#FEF2F2</Color>
+    <Color x:Key="ErrorBgDark">#450A0A</Color>
+
+    <Color x:Key="ErrorBorderLight">#FECACA</Color>
+    <Color x:Key="ErrorBorderDark">#991B1B</Color>
+
+    <Color x:Key="ErrorTextLight">#B91C1C</Color>
+    <Color x:Key="ErrorTextDark">#FCA5A5</Color>
+
+    <Color x:Key="ShellNavBgLight">#1E3A8A</Color>
+    <Color x:Key="ShellNavBgDark">#0F172A</Color>
+
+    <!-- Brush Tanımları -->
+    <SolidColorBrush x:Key="PrimaryBrush" Color="{StaticResource Primary}" />
+    <SolidColorBrush x:Key="SecondaryBrush" Color="{StaticResource Secondary}" />
+    <SolidColorBrush x:Key="TertiaryBrush" Color="{StaticResource Tertiary}" />
+    <SolidColorBrush x:Key="WhiteBrush" Color="{StaticResource White}" />
+    <SolidColorBrush x:Key="BlackBrush" Color="{StaticResource Black}" />
+    <SolidColorBrush x:Key="Gray100Brush" Color="{StaticResource Gray100}" />
+    <SolidColorBrush x:Key="Gray200Brush" Color="{StaticResource Gray200}" />
+    <SolidColorBrush x:Key="Gray300Brush" Color="{StaticResource Gray300}" />
+    <SolidColorBrush x:Key="Gray400Brush" Color="{StaticResource Gray400}" />
+    <SolidColorBrush x:Key="Gray500Brush" Color="{StaticResource Gray500}" />
+    <SolidColorBrush x:Key="Gray600Brush" Color="{StaticResource Gray600}" />
+    <SolidColorBrush x:Key="Gray900Brush" Color="{StaticResource Gray900}" />
+    <SolidColorBrush x:Key="Gray950Brush" Color="{StaticResource Gray950}" />
+</ResourceDictionary>
